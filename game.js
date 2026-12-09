@@ -181,12 +181,26 @@
   }
 
   function resizeCanvas() {
-    const rect = boardTouchArea.getBoundingClientRect();
+    const stage = boardTouchArea.parentElement;
+    const stageRect = stage.getBoundingClientRect();
+    const availW = Math.max(160, stageRect.width - 4);
+    const availH = Math.max(320, stageRect.height - 4);
+
+    // Explicitly compute exact 10x20 pixel dimensions (fixes iOS Safari flex + aspect-ratio 0px bug)
+    const exactCell = Math.floor(Math.min(availW / COLS, availH / ROWS));
+    if (exactCell < 10) return;
+
+    const boardW = exactCell * COLS;
+    const boardH = exactCell * ROWS;
+
+    boardTouchArea.style.width = boardW + 'px';
+    boardTouchArea.style.height = boardH + 'px';
+
     const dpr = Math.min(window.devicePixelRatio || 1, 3);
-    canvas.width = Math.round(rect.width * dpr);
-    canvas.height = Math.round(rect.height * dpr);
+    canvas.width = Math.round(boardW * dpr);
+    canvas.height = Math.round(boardH * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    cellSize = rect.width / COLS;
+    cellSize = exactCell;
 
     setupMiniCanvas(nextCanvas, nextCtx, dpr);
     setupMiniCanvas(holdCanvas, holdCtx, dpr);
@@ -201,7 +215,12 @@
   }
 
   window.addEventListener('resize', resizeCanvas);
+  window.addEventListener('orientationchange', () => setTimeout(resizeCanvas, 150));
+  if (typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(() => resizeCanvas()).observe(boardTouchArea.parentElement);
+  }
   resizeCanvas();
+  requestAnimationFrame(resizeCanvas);
 
   function createEmptyBoard() {
     return Array.from({ length: ROWS }, () => Array(COLS).fill(null));
@@ -420,6 +439,7 @@
   }
 
   function startNewGame() {
+    resizeCanvas();
     sfx.unlock();
     board = createEmptyBoard();
     bag = [];
