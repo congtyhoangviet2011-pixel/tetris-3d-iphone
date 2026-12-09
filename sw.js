@@ -1,9 +1,9 @@
-const CACHE_NAME = 'tetris-3d-v2';
+const CACHE_NAME = 'tetris-3d-v3';
 const ASSETS = [
   './',
   './index.html',
-  './style.css',
-  './game.js',
+  './style.css?v=3',
+  './game.js?v=3',
   './manifest.json',
   './icons/icon-180.png',
   './icons/icon-512.png'
@@ -25,8 +25,15 @@ self.addEventListener('activate', (event) => {
   self.clients.claim();
 });
 
+// Network-first so updates apply immediately, fallback to cache when offline
 self.addEventListener('fetch', (event) => {
   event.respondWith(
-    caches.match(event.request).then((cached) => cached || fetch(event.request))
+    fetch(event.request)
+      .then((res) => {
+        const copy = res.clone();
+        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+        return res;
+      })
+      .catch(() => caches.match(event.request))
   );
 });
