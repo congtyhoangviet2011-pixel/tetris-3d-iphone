@@ -113,6 +113,18 @@
 
   const sfx = new SoundEngine();
 
+  // Haptic feedback (iOS 17.4+/18+ Taptic switch + Android vibrate)
+  const iosHapticLabel = document.getElementById('ios-haptic-label');
+  function triggerHaptic(ms = 12) {
+    try {
+      if (navigator.vibrate) {
+        navigator.vibrate(ms);
+      } else if (iosHapticLabel) {
+        iosHapticLabel.click();
+      }
+    } catch (_) {}
+  }
+
   // DOM Elements
   const canvas = document.getElementById('game-canvas');
   const ctx = canvas.getContext('2d');
@@ -773,6 +785,7 @@
     const start = (e) => {
       e.preventDefault();
       sfx.unlock();
+      triggerHaptic(10);
       el.classList.add('pressed');
       action();
       clearTimeout(timeoutId);
@@ -808,6 +821,7 @@
   btnRotate.addEventListener('pointerdown', (e) => {
     e.preventDefault();
     sfx.unlock();
+    triggerHaptic(14);
     btnRotate.classList.add('pressed');
     tryRotate();
   });
@@ -819,6 +833,7 @@
   btnDrop.addEventListener('pointerdown', (e) => {
     e.preventDefault();
     sfx.unlock();
+    triggerHaptic(22);
     btnDrop.classList.add('pressed');
     hardDrop();
   });

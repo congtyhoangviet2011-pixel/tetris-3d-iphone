@@ -1,13 +1,13 @@
 :root {
   --bg-deep: #090c12;
   --bg-surface: #121722;
-  --bg-elevated: #192030;
-  --border-subtle: rgba(255, 255, 255, 0.08);
-  --border-strong: rgba(255, 255, 255, 0.14);
-  --text-primary: #f1f5f9;
+  --bg-elevated: #1b2335;
+  --border-subtle: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.18);
+  --text-primary: #f8fafc;
   --text-secondary: #8b9bb4;
   --accent: #38bdf8;
-  --accent-glow: rgba(56, 189, 248, 0.22);
+  --accent-glow: rgba(56, 189, 248, 0.28);
   --radius-sm: 10px;
   --radius-md: 14px;
   --radius-lg: 18px;
@@ -42,8 +42,8 @@ html, body {
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  padding: max(10px, env(safe-area-inset-top)) 12px max(12px, env(safe-area-inset-bottom));
-  gap: 8px;
+  padding: max(10px, env(safe-area-inset-top)) 10px max(14px, env(safe-area-inset-bottom));
+  gap: 10px;
 }
 
 /* Header */
@@ -110,16 +110,25 @@ html, body {
   color: var(--text-primary);
 }
 
-/* Compact HUD Strip */
-.hud-strip {
-  display: grid;
-  grid-template-columns: 74px 1fr 74px;
-  gap: 8px;
-  flex-shrink: 0;
+/* Play Area: Left Vertical HUD + Right Playfield */
+.play-area {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
   align-items: stretch;
+  gap: 10px;
 }
 
-.hud-card, .hud-stats {
+.hud-sidebar {
+  width: 84px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 8px;
+}
+
+.hud-card {
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
@@ -130,8 +139,8 @@ html, body {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 5px 4px 4px;
-  gap: 2px;
+  padding: 7px 4px 6px;
+  gap: 4px;
   cursor: pointer;
 }
 
@@ -141,44 +150,45 @@ html, body {
   display: block;
 }
 
-.hud-stats {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  grid-template-rows: auto auto;
-  padding: 6px 10px;
-  gap: 3px 10px;
-  align-items: center;
-}
-
-.stat-box {
+.stat-card {
+  padding: 8px 8px;
   display: flex;
   flex-direction: column;
-  min-width: 0;
+  gap: 2px;
 }
 
-.stat-small {
-  flex-direction: row;
+.stat-pair {
+  gap: 6px;
+}
+
+.stat-row {
+  display: flex;
   align-items: baseline;
   justify-content: space-between;
 }
 
 .hud-label {
   font-size: 9px;
-  font-weight: 600;
-  letter-spacing: 0.09em;
+  font-weight: 700;
+  letter-spacing: 0.08em;
   color: var(--text-secondary);
 }
 
 .stat-num {
   font-size: 16px;
-  font-weight: 700;
+  font-weight: 800;
   font-variant-numeric: tabular-nums;
   line-height: 1.15;
   color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.stat-small .stat-num {
-  font-size: 13px;
+.stat-num-sm {
+  font-size: 14px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
 }
 
 .stat-muted {
@@ -188,11 +198,11 @@ html, body {
 /* Main Playfield */
 .board-stage {
   flex: 1 1 auto;
+  min-width: 0;
   min-height: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 2px 0;
 }
 
 .board-frame {
@@ -248,7 +258,7 @@ html, body {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 20px;
+  padding: 16px;
   z-index: 10;
   transition: opacity 0.2s ease;
 }
@@ -260,34 +270,34 @@ html, body {
 
 .overlay-card {
   width: 100%;
-  max-width: 260px;
-  background: rgba(20, 26, 39, 0.94);
+  max-width: 240px;
+  background: rgba(20, 26, 39, 0.95);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-lg);
-  padding: 22px 18px;
+  padding: 20px 16px;
   text-align: center;
   box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55);
 }
 
 .overlay-title {
-  font-size: 22px;
+  font-size: 21px;
   font-weight: 800;
   letter-spacing: 0.08em;
   margin-bottom: 6px;
 }
 
 .overlay-sub {
-  font-size: 13px;
+  font-size: 12px;
   line-height: 1.45;
   color: var(--text-secondary);
-  margin-bottom: 18px;
+  margin-bottom: 16px;
 }
 
 .overlay-score-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 10px;
-  margin-bottom: 18px;
+  gap: 8px;
+  margin-bottom: 16px;
   padding: 10px;
   background: rgba(9, 12, 18, 0.65);
   border-radius: var(--radius-sm);
@@ -296,7 +306,7 @@ html, body {
 
 .overlay-score-row strong {
   display: block;
-  font-size: 18px;
+  font-size: 17px;
   font-variant-numeric: tabular-nums;
   margin-top: 2px;
 }
@@ -321,14 +331,14 @@ html, body {
   filter: brightness(0.95);
 }
 
-/* Bottom Thumb Controls */
+/* Bottom Large Prominent Thumb Controls */
 .controls-dock {
   flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  padding-top: 2px;
+  gap: 10px;
+  padding: 4px 2px 2px;
 }
 
 .dpad-group {
@@ -342,78 +352,103 @@ html, body {
 }
 
 .ctrl-btn {
-  width: 56px;
-  height: 54px;
-  border-radius: 16px;
-  border: 1px solid var(--border-strong);
-  background: linear-gradient(180deg, #1d2536 0%, #131926 100%);
-  color: var(--text-primary);
+  width: 64px;
+  height: 64px;
+  border-radius: 18px;
+  border: 1.5px solid rgba(148, 163, 184, 0.35);
+  background: linear-gradient(180deg, #2b374f 0%, #1a2336 100%);
+  color: #ffffff;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
   box-shadow:
-    0 5px 0 #090c12,
-    0 8px 16px rgba(0, 0, 0, 0.4),
-    inset 0 1px 0 rgba(255, 255, 255, 0.12);
-  transition: transform 0.06s ease, box-shadow 0.06s ease, background 0.12s ease;
+    0 6px 0 #0a0f18,
+    0 10px 20px rgba(0, 0, 0, 0.5),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.22);
+  transition: transform 0.05s ease, box-shadow 0.05s ease, background 0.1s ease;
 }
 
 .ctrl-btn svg {
-  width: 24px;
-  height: 24px;
+  width: 28px;
+  height: 28px;
 }
 
 .ctrl-btn:active,
 .ctrl-btn.pressed {
-  transform: translateY(3px);
+  transform: translateY(4px);
   box-shadow:
-    0 2px 0 #090c12,
-    0 3px 8px rgba(0, 0, 0, 0.35),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  background: linear-gradient(180deg, #253047 0%, #192132 100%);
+    0 2px 0 #0a0f18,
+    0 4px 10px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  background: linear-gradient(180deg, #3b4b6b 0%, #243047 100%);
+}
+
+.ctrl-drop {
+  width: 64px;
+  background: linear-gradient(180deg, #f59e0b 0%, #b45309 100%);
+  border-color: rgba(253, 224, 71, 0.55);
+  color: #ffffff;
+  box-shadow:
+    0 6px 0 #451a03,
+    0 10px 22px rgba(245, 158, 11, 0.32),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.4);
+}
+
+.ctrl-drop:active,
+.ctrl-drop.pressed {
+  box-shadow:
+    0 2px 0 #451a03,
+    0 4px 10px rgba(245, 158, 11, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  background: linear-gradient(180deg, #fbbf24 0%, #d97706 100%);
 }
 
 .ctrl-rotate {
-  width: 66px;
-  background: linear-gradient(180deg, #0ea5e9 0%, #0369a1 100%);
-  border-color: rgba(125, 211, 252, 0.4);
+  width: 74px;
+  background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
+  border-color: rgba(186, 230, 253, 0.65);
   color: #ffffff;
   box-shadow:
-    0 5px 0 #082f49,
-    0 10px 22px rgba(14, 165, 233, 0.3),
-    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    0 6px 0 #082f49,
+    0 12px 24px rgba(14, 165, 233, 0.38),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.45);
 }
 
 .ctrl-rotate:active,
 .ctrl-rotate.pressed {
   box-shadow:
     0 2px 0 #082f49,
-    0 4px 10px rgba(14, 165, 233, 0.22),
-    inset 0 1px 0 rgba(255, 255, 255, 0.25);
-  background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
-}
-
-.ctrl-drop {
-  width: 56px;
-  color: #7dd3fc;
+    0 5px 12px rgba(14, 165, 233, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  background: linear-gradient(180deg, #7dd3fc 0%, #0ea5e9 100%);
 }
 
 .hidden {
   display: none !important;
 }
 
-@media (max-height: 680px) {
-  .app-shell {
-    gap: 5px;
-    padding-top: max(6px, env(safe-area-inset-top));
-    padding-bottom: max(8px, env(safe-area-inset-bottom));
+@media (max-width: 375px) {
+  .hud-sidebar {
+    width: 74px;
   }
   .ctrl-btn {
-    height: 48px;
-    width: 52px;
+    width: 56px;
+    height: 58px;
+  }
+  .ctrl-drop {
+    width: 56px;
   }
   .ctrl-rotate {
-    width: 60px;
+    width: 66px;
+  }
+}
+
+@media (max-height: 680px) {
+  .app-shell {
+    gap: 6px;
+  }
+  .ctrl-btn {
+    height: 56px;
   }
 }
