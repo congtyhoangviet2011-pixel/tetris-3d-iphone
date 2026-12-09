@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>PayloadContent</key>
+	<array>
+		<dict>
+			<key>FullScreen</key>
+			<true/>
+			<key>Icon</key>
+			<data>
+			iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAEJElE
+			QVR4nO3cMY4URxiG4V5rZQmLiBQiQ4w4wjpz4Fs46kMQcAWbG/gK
+			zs0REKG1WA7MBRwQEDkYaTXC8612pqu6uqueJ0SIGqlf/uqeHtXV
+			o8dPJjjlm5N/CuLgPiYHkTiIxEEkDiJxEImDSBxE4iASB5E4iMRB
+			dD218+LlTcPVd+T2w7sm616t/MpeEDsKZaU4Tjbx6eP7FZbuwNPn
+			r5pUUj2Or7IQRNlQqiZSMY7jLDRRtZJKidSK464MWayTSI0+ysch
+			i24SKfw9hzKauBvPZR8GS8ahjM76KLatHD6TO4yNbDFF9pcyk0MZ
+			23H4/1lkfhSIQxm99rE0DmV03MeiOLwo2b4l16jAtuImdJuWX5fL
+			47ChdL+5XBiHMkbowy/BKBqHsTHI8DA5KBeHsTHO8DA5iMRBoTjs
+			KUPtLCYHkTiIxEGJONxwjHbbYXIQiYNIHETiIBIHkTiIxEEkDiJx
+			EImDSBxs8qjJqn69/XOdheY3b69/+2XqkcmxyPzm7dQvcVxu7roM
+			cVxu7r0McVxoHqAMcVxiHqMMcZxtHqaMnh9lT3r997+tP8KeeFoh
+			EgeROIjEQSQOInEQiYNIHETiIBIHkTiIxEEkDiJxEImDSBxE4iAS
+			B5E4iMRBJA6igX59/vPNj0X+nW9/+GkawyiTo1QZ0zR9+eP3aQxD
+			xFGwjKH66D+O4mWM00fncVQqY5A+eo6jahkj9NFtHCuU0X0f3T7K
+			fvfPX60/wu51OzlYThw03VaanPo4zqL19DM5mpy5M3e9aCdx9H2R
+			Wi3aQxzdX6RWi+4+jhEuUqtF9x3HIBdparTojuMY5yLNjc63vB7q
+			1MdxFh19clCbOIjEQSQOInEQiYNIHETiIBIHkTiIxEEkDiJxEImD
+			SBxE4iASB5E4iMRBJA4icbCxX583OfVxnEV3PDmanPo4zqI7jqPJ
+			qY/jLLrjOJqc+jjOojuOo8mpj+MsuuM4mpz6OM6ilVw9evzkgX/1
+			xcubaZo+fXx/7hqfn30/rX6I4DiLnuXp81fTNN1+eLeVR9kmpz6O
+			s2g9vgQjEgeROIjEQSQOInEQiYNIHETiIBIHkTgoEcfhbc3hzQ17
+			dNZbN5OD+9hWiMRBoTjcdoxzw2FycB/bCuXisLMMsqeYHJTeVgyP
+			EcaGyUGFG1LDo/uxsWhy6KPvMspsK17FbdPy67IojouTZDVLrtHS
+			yWFz6XJDKbat6KPLMoo9yuqjvzLOO4LhgWc0XHZMAwXvQEvdC5Z8
+			8Xb3mTy/dFBG+W9I9dFNGYW3lWO2mF1nUTeO4z7chdRwvHdX+sKp
+			Yhz/T0Qly311P1f1e8jqcZxM5MBDzQOdvMFf4evpleK4vxK2+cpi
+			7TiOCWXj77BaxsHG+fU5kTiIxEEkDiJxEImDSBxE4iASB5E4iMRB
+			JA6m5D/emIV86BmsdQAAAABJRU5ErkJggg==
+			</data>
+			<key>IgnoreManifestScope</key>
+			<false/>
+			<key>IsRemovable</key>
+			<true/>
+			<key>Label</key>
+			<string>Tetris 3D</string>
+			<key>PayloadDescription</key>
+			<string>Cai dat game xep gach Tetris 3D ra man hinh chinh iPhone</string>
+			<key>PayloadDisplayName</key>
+			<string>Tetris 3D</string>
+			<key>PayloadIdentifier</key>
+			<string>com.hieu.tetris3d.webclip</string>
+			<key>PayloadType</key>
+			<string>com.apple.webClip.managed</string>
+			<key>PayloadUUID</key>
+			<string>74C1E287-F589-401D-A1D5-23CC9A2B954B</string>
+			<key>PayloadVersion</key>
+			<integer>1</integer>
+			<key>Precomposed</key>
+			<true/>
+			<key>URL</key>
+			<string>https://congtyhoangviet2011-pixel.github.io/tetris-3d-iphone/</string>
+		</dict>
+	</array>
+	<key>PayloadDescription</key>
+	<string>Game xep gach 3D hien dai toi gian danh cho iPhone</string>
+	<key>PayloadDisplayName</key>
+	<string>Tetris 3D</string>
+	<key>PayloadIdentifier</key>
+	<string>com.hieu.tetris3d.profile</string>
+	<key>PayloadOrganization</key>
+	<string>Tetris 3D Studio</string>
+	<key>PayloadRemovalDisallowed</key>
+	<false/>
+	<key>PayloadType</key>
+	<string>Configuration</string>
+	<key>PayloadUUID</key>
+	<string>7410CE0F-9AF2-44D8-8354-7F984AA68AC2</string>
+	<key>PayloadVersion</key>
+	<integer>1</integer>
+</dict>
+</plist>
