@@ -145,7 +145,7 @@
   const boardTouchArea = document.getElementById('board-touch-area');
 
   // Game State
-  let board = [];
+  let board = Array.from({ length: ROWS }, () => Array(COLS).fill(null));
   let bag = [];
   let current = null;
   let nextType = null;
