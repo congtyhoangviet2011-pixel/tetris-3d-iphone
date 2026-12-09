@@ -55,13 +55,26 @@
 
   const TYPES = Object.keys(SHAPES);
 
-  // Web Audio Synthesizer + Custom MP3 Buffers (100% iOS Safari reliable)
+  // HTML5 Media Audio (works even in iOS Silent Mode!) + Web Audio Synth
   class SoundEngine {
     constructor() {
       this.ctx = null;
       this.enabled = localStorage.getItem('tetris3d_sound') !== '0';
-      this.buffers = { score: null, gameover: null };
-      this.loadingBuffers = false;
+      this.mediaUnlocked = false;
+
+      this.media = {
+        score: this.createMediaAudio('./sounds/score.mp3'),
+        gameover: this.createMediaAudio('./sounds/gameover.mp3'),
+      };
+    }
+
+    createMediaAudio(src) {
+      const a = new Audio(src);
+      a.preload = 'auto';
+      a.playsInline = true;
+      a.setAttribute('playsinline', '');
+      a.volume = 1.0;
+      return a;
     }
 
     unlock() {
@@ -72,33 +85,48 @@
       if (this.ctx && this.ctx.state === 'suspended') {
         this.ctx.resume().catch(() => {});
       }
-      if (this.ctx && !this.loadingBuffers) {
-        this.loadingBuffers = true;
-        this.loadClip('score', './sounds/score.mp3');
-        this.loadClip('gameover', './sounds/gameover.mp3');
+      if (!this.mediaUnlocked) {
+        this.mediaUnlocked = true;
+        Object.values(this.media).forEach((a) => {
+          try {
+            a.muted = true;
+            const p = a.play();
+            if (p && typeof p.then === 'function') {
+              p.then(() => {
+                a.pause();
+                a.currentTime = 0;
+                a.muted = false;
+              }).catch(() => {
+                a.muted = false;
+              });
+            } else {
+              a.pause();
+              a.currentTime = 0;
+              a.muted = false;
+            }
+          } catch (_) {
+            a.muted = false;
+          }
+        });
       }
     }
 
-    loadClip(key, url) {
-      fetch(url)
-        .then((res) => res.arrayBuffer())
-        .then((buf) => this.ctx.decodeAudioData(buf))
-        .then((decoded) => { this.buffers[key] = decoded; })
-        .catch(() => {});
-    }
-
-    playBuffer(key, volume = 0.95) {
+    playMedia(key) {
       if (!this.enabled) return false;
-      this.unlock();
-      if (!this.ctx || !this.buffers[key]) return false;
-      const src = this.ctx.createBufferSource();
-      const gain = this.ctx.createGain();
-      src.buffer = this.buffers[key];
-      gain.gain.setValueAtTime(volume, this.ctx.currentTime);
-      src.connect(gain);
-      gain.connect(this.ctx.destination);
-      src.start(0);
-      return true;
+      const a = this.media[key];
+      if (!a) return false;
+      try {
+        a.muted = false;
+        a.pause();
+        a.currentTime = 0;
+        const p = a.play();
+        if (p && typeof p.catch === 'function') {
+          p.catch(() => {});
+        }
+        return true;
+      } catch (_) {
+        return false;
+      }
     }
 
     playTone(freq, duration, type = 'sine', volume = 0.08, endFreq = null) {
@@ -128,7 +156,7 @@
     drop() { this.playTone(170, 0.09, 'triangle', 0.1, 75); }
     hold() { this.playTone(340, 0.06, 'sine', 0.05, 480); }
     clear(count) {
-      if (!this.playBuffer('score', 0.95)) {
+      if (!this.playMedia('score')) {
         const notes = count >= 4 ? [523, 659, 784, 1046] : [440, 554, 659];
         notes.forEach((f, idx) => {
           setTimeout(() => this.playTone(f, 0.12, 'triangle', 0.085), idx * 55);
@@ -136,7 +164,7 @@
       }
     }
     gameOver() {
-      if (!this.playBuffer('gameover', 0.95)) {
+      if (!this.playMedia('gameover')) {
         [330, 277, 220, 165].forEach((f, idx) => {
           setTimeout(() => this.playTone(f, 0.16, 'sawtooth', 0.05), idx * 90);
         });

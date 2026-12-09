@@ -1,9 +1,9 @@
-const CACHE_NAME = 'tetris-3d-v6';
+const CACHE_NAME = 'tetris-3d-v7';
 const ASSETS = [
   './',
   './index.html',
-  './style.css?v=6',
-  './game.js?v=6',
+  './style.css?v=7',
+  './game.js?v=7',
   './sounds/score.mp3',
   './sounds/gameover.mp3',
   './manifest.json',
